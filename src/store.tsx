@@ -52,7 +52,7 @@ export function RiflesProvider({ children }: { children: ReactNode }) {
       addSession: (id, session) =>
         updateOne(id, (r) => ({
           ...r,
-          sessions: [...r.sessions, { ...session, id: crypto.randomUUID() }],
+          sessions: [...r.sessions, { ...session, id: crypto.randomUUID(), createdAt: new Date().toISOString() }],
         })),
       updateSession: (id, sessionId, patch) =>
         updateOne(id, (r) => ({
@@ -64,7 +64,7 @@ export function RiflesProvider({ children }: { children: ReactNode }) {
       addCleaning: (id, cleaning) =>
         updateOne(id, (r) => ({
           ...r,
-          cleanings: [...r.cleanings, { ...cleaning, id: crypto.randomUUID() }],
+          cleanings: [...r.cleanings, { ...cleaning, id: crypto.randomUUID(), createdAt: new Date().toISOString() }],
         })),
       updateCleaning: (id, cleaningId, patch) =>
         updateOne(id, (r) => ({

@@ -12,7 +12,8 @@ export interface LoadData {
 
 export interface Session {
   id: string;
-  date: string; // ISO date (yyyy-mm-dd)
+  date: string; // ISO date (yyyy-mm-dd), user-editable
+  createdAt?: string; // ISO timestamp when logged; used to order same-day entries
   roundCount: number;
   notes: string;
   chronoSd: string; // standard deviation, ft/s
@@ -21,7 +22,8 @@ export interface Session {
 
 export interface CleaningEntry {
   id: string;
-  date: string; // ISO date (yyyy-mm-dd)
+  date: string; // ISO date (yyyy-mm-dd), user-editable
+  createdAt?: string; // ISO timestamp when logged; used to order same-day entries
   notes: string;
 }
 

@@ -17,6 +17,7 @@ export function RifleDetailPage() {
     updateLoadData,
     deleteRifle,
     addSession,
+    updateSession,
     deleteSession,
     addCleaning,
     deleteCleaning,
@@ -128,6 +129,7 @@ export function RifleDetailPage() {
         <SessionsSection
           sessions={rifle.sessions}
           onAdd={(session) => addSession(rifle.id, session)}
+          onUpdate={(sessionId, session) => updateSession(rifle.id, sessionId, session)}
           onDelete={(sessionId) => deleteSession(rifle.id, sessionId)}
         />
       </div>
