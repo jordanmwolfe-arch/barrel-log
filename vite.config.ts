@@ -11,6 +11,11 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg'],
+      workbox: {
+        // public/gym is a separate page with its own service worker, so Barrel Log's must leave it alone.
+        globIgnores: ['**/node_modules/**/*', 'gym/**'],
+        navigateFallbackDenylist: [/^\/gym(\/|$)/],
+      },
       manifest: {
         id: '/',
         name: 'Barrel Log',

@@ -23,6 +23,10 @@ Outputs a static site in `dist/` that can be hosted anywhere (Netlify, Vercel, G
 
 Everything is stored in the browser's local storage on the device you're using — nothing is sent to a server. Use the **Export** button on the home screen regularly to save a backup JSON file, and **Import** to restore it (e.g. after clearing browser data or moving to a new device).
 
+## Home Gym Planner (`/gym`)
+
+`public/gym/` is a separate, self-contained page (plain HTML, no build step) that is deployed with this site at `/gym`. It has its own manifest, icons and service worker, and keeps its data in the browser under its own keys (`s140`, `s140log`), apart from Barrel Log's. The Barrel Log service worker is told to ignore `/gym` in `vite.config.ts`.
+
 ## Notes for future mobile app work
 
 This is a plain React + Vite web app on purpose, so it can later be wrapped with [Capacitor](https://capacitorjs.com/) to ship as a real Android/iOS app store build without a rewrite — the UI and data layer won't need to change.
